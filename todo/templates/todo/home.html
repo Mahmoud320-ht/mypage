@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do Page</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Welcome, {{ username|title }} 👋</h1>
+    <p>Today is: {{ today|date:"l, d M Y - H:i" }}</p>
+
+    <h2>Your Tasks:</h2>
+    <ul>
+        {% for task in tasks %}
+            <li>{{ forloop.counter }}. {{ task }}</li>
+        {% empty %}
+            <li>No tasks available 🎉</li>
+        {% endfor %}
+    </ul>
+
+    {% if tasks %}
+        <p>You have {{ tasks|length }} tasks today.</p>
+    {% else %}
+        <p>Enjoy your free time!</p>
+    {% endif %}
+</body>
+</html>
